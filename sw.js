@@ -1,6 +1,6 @@
 ﻿importScripts("js/data.js"); // word lists + ALL_SOUND_KEYS
 
-const CACHE = "kidsbuddy-v23";
+const CACHE = "kidsbuddy-v24";
 const WORDS = [...new Set([...SIGHT_WORDS, ...THREE_LETTER, ...FOUR_LETTER, ...BIG_WORDS]
   .flatMap(g => g.words)
   .concat([...SENTENCES, ...CHARACTERS].flatMap(g => g.items).flatMap(s => sentenceWords(s.text)))

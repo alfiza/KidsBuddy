@@ -233,3 +233,14 @@ body[data-page="big"] .card .wordtext { font-size: min(3.2rem, 17cqw); }
   #content > .group .group-toggle { font-size: 1rem; padding: 7px 12px; }
   #content > .group .g-count { display: none; }
 }
+
+/* More breathing room around the section chips */
+.toggle-all { margin: 14px 0 18px; }
+#content { gap: 16px 14px; padding: 4px 6px 24px; }
+#content > .group .group-toggle { padding: 10px 18px; }
+#content > .group.open { margin: 8px 0 12px; }
+#content > .group.open .grid { margin-top: 16px; }
+@media (max-width: 560px) {
+  #content { gap: 12px 10px; padding: 4px 2px 20px; }
+  #content > .group .group-toggle { padding: 9px 14px; }
+}
