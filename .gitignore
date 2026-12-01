@@ -1,0 +1,17 @@
+# Node tooling (re-install with: cd tools; npm install)
+tools/node_modules/
+tools/tmp/
+tools/try/
+tools/vtest/
+
+# Purchased / licensed sound packs - don't publish
+tools/pack/
+
+# Backups made by tools/import-pack.mjs
+sounds/_backup/
+
+# Screenshots and OS files
+shot*.png
+Thumbs.db
+.DS_Store
+desktop.ini
