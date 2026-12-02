@@ -18,7 +18,7 @@ const SIGHT_WORDS = [
 
 const THREE_LETTER = [
   { title: "-an", words: ["can", "man", "pan", "fan", "ran", "van", "tan"] },
-  { title: "-at", words: ["cat", "bat", "hat", "mat", "rat", "sat", "pat", "flat"] },
+  { title: "-at", words: ["cat", "bat", "hat", "mat", "rat", "sat", "pat"] },
   { title: "-in", words: ["sin", "bin", "tin", "pin", "fin", "win", "din"] },
   { title: "-ig", words: ["big", "dig", "fig", "pig", "wig", "jig"] },
   { title: "-op", words: ["top", "hop", "mop", "pop", "cop"] },
