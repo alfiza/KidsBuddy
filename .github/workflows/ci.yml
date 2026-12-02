@@ -11,4 +11,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm test
+      - run: npm test  
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Upload sounds
+        run: aws s3 sync sounds s3://${{ vars.S3_BUCKET }}/sounds --delete --exclude "_backup/*" --cache-control "public,max-age=604800"
+      - name: Upload app files
+        run: aws s3 sync . s3://${{ vars.S3_BUCKET }} --delete --exclude "*" --include "*.html" --include "css/*" --include "js/*" --include "icons/*" --include "sw.js" --cache-control "no-cache"
+      - name: Upload manifest
+        run: aws s3 cp manifest.webmanifest s3://${{ vars.S3_BUCKET }}/manifest.webmanifest --content-type "application/manifest+json" --cache-control "no-cache"
+      - name: Clear CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id ${{ vars.CLOUDFRONT_ID }} --paths "/*"
+
