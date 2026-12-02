@@ -1,0 +1,12 @@
+{
+  "name": "kidsbuddy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phonics reading app for kids (PWA)",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
